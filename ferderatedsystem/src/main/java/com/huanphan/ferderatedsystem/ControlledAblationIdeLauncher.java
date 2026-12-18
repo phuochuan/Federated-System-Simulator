@@ -16,7 +16,7 @@ public final class ControlledAblationIdeLauncher {
                 ||result.put(key,value)!=null) throw new IllegalArgumentException("Unknown/duplicate launcher option: "+key);
         }
         String stage=result.getOrDefault("stage","full"),mode=result.getOrDefault("mode","run");
-        if(!Set.of("full","pilot").contains(stage)||!Set.of("run","preflight","report-only").contains(mode))
+        if(!Set.of("full","pilot","robustness").contains(stage)||!Set.of("run","preflight","report-only").contains(mode))
             throw new IllegalArgumentException("Use stage full/pilot and mode run/preflight/report-only");
         for(String key:List.of("run-budget","round-budget"))
             if(Long.parseLong(result.getOrDefault(key,"0"))<0) throw new IllegalArgumentException("Budget cannot be negative");
@@ -39,11 +39,12 @@ public final class ControlledAblationIdeLauncher {
         Path python=root.resolve(".venv/Scripts/python.exe");
         if(!Files.isRegularFile(python)) throw new IllegalStateException("Missing repository .venv/Scripts/python.exe");
         String stage=options.getOrDefault("stage","full"),mode=options.getOrDefault("mode","run");
+        boolean robustness=stage.equals("robustness");
         var builder=new ProcessBuilder(python.toString(),"-u",root.resolve("scripts/controlled_ablation_ide.py").toString(),"java");
         var env=builder.environment();
-        env.put("MINIFLS_STUDY","controlled-fuzzy-ablation");
-        env.put("MINIFLS_FUZZY_CONFIG",options.getOrDefault("config","configurations/controlled-fuzzy-ablation-"+stage+".json"));
-        env.put("MINIFLS_FUZZY_OUTPUT",options.getOrDefault("output-root","artifacts/research/controlled-fuzzy-ablation/"+stage));
+        env.put("MINIFLS_STUDY",robustness?"fuzzy-robustness-final":"controlled-fuzzy-ablation");
+        env.put("MINIFLS_FUZZY_CONFIG",options.getOrDefault("config",robustness?"configurations/fuzzy-robustness-final.json":"configurations/controlled-fuzzy-ablation-"+stage+".json"));
+        env.put("MINIFLS_FUZZY_OUTPUT",options.getOrDefault("output-root",robustness?"artifacts/research/fuzzy-robustness-final":"artifacts/research/controlled-fuzzy-ablation/"+stage));
         env.put("MINIFLS_FUZZY_MODE",mode.equals("run")?(stage.equals("pilot")?"pilot":"full"):mode);
         env.put("MINIFLS_FUZZY_RUN_BUDGET",options.getOrDefault("run-budget","0"));
         env.put("MINIFLS_FUZZY_ROUND_BUDGET",options.getOrDefault("round-budget","0"));
@@ -57,7 +58,8 @@ public final class ControlledAblationIdeLauncher {
         env.put("MINIFLS_JAVA_EXECUTABLE",Path.of(System.getProperty("java.home"),"bin","java.exe").toString());
         Runtime.getRuntime().addShutdownHook(new Thread(ControlledAblationIdeLauncher::cleanup,"controlled-ablation-cleanup"));
         System.out.println("[IDE] Controlled ablation stage="+stage+"; run budget="+env.get("MINIFLS_FUZZY_RUN_BUDGET")+"; round budget="+env.get("MINIFLS_FUZZY_ROUND_BUDGET"));
-        System.out.println("[IDE] Full default: 225 x 70 research rounds, plus two 2-round reproducibility audits. No separate Covertype pilot.");
+        System.out.println(robustness?"[IDE] Final robustness: 324 x 70 research rounds; A1/A3/A4, U0/U1/U2; two 2-round audits separately."
+            :"[IDE] Full default: 225 x 70 research rounds, plus two 2-round reproducibility audits. No separate Covertype pilot.");
         System.out.println("[IDE] Start Uvicorn manually. The IDE does not launch or terminate your worker. Disk/provenance guards remain active.");
         supervisor=builder.directory(root.toFile()).inheritIO().start();
         int code;

@@ -55,18 +55,23 @@ def source_identity():
     files += [ROOT / "scripts" / name for name in ("research_watchdog.py", "fuzzy_uncertainty_workflow.py", "fuzzy_uncertainty_reports.py", "run_fl_research_java.ps1", "run_fl_research_worker.ps1")]
     if os.environ.get("MINIFLS_STUDY") == "controlled-fuzzy-ablation":
         files += [ROOT / "scripts" / name for name in ("controlled_fuzzy_ablation.py", "controlled_ablation_reports.py", "controlled_ablation_plots.py", "controlled_ablation_ide.py", "resume_frozen_e3.py", "run_controlled_fuzzy_java.ps1", "run_controlled_fuzzy_worker.ps1")]
+    if os.environ.get('MINIFLS_STUDY') == 'fuzzy-robustness-final':
+        files += [ROOT/'scripts'/name for name in ('controlled_fuzzy_ablation.py','controlled_ablation_reports.py',
+            'controlled_ablation_ide.py','resume_frozen_e3.py','final_robustness_workflow.py','final_robustness_analysis.py',
+            'final_robustness_mechanisms.py','final_robustness_plots.py','verify_final_robustness_batch.py')]
     return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files) if p.is_file() and "__pycache__" not in p.parts}
 
 
 def prepare():
+    final = os.environ.get('MINIFLS_STUDY') == 'fuzzy-robustness-final'
     controlled = os.environ.get("MINIFLS_STUDY") == "controlled-fuzzy-ablation"
-    config_path = ROOT / os.environ.get("MINIFLS_FUZZY_CONFIG", "configurations/controlled-fuzzy-ablation-pilot.json" if controlled else "configurations/fuzzy-uncertainty.json")
+    config_path = ROOT / os.environ.get("MINIFLS_FUZZY_CONFIG", 'configurations/fuzzy-robustness-final.json' if final else "configurations/controlled-fuzzy-ablation-pilot.json" if controlled else "configurations/fuzzy-uncertainty.json")
     config = json.loads(config_path.read_text(encoding="utf-8"))
     mode = os.environ.get("MINIFLS_FUZZY_MODE", config.pop("mode", "pilot"))
     config.pop("mode", None)
-    if mode not in (("pilot", "full", "report-only", "preflight") if controlled else ("pilot", "full", "report-only")):
+    if mode not in (("pilot", "full", "report-only", "preflight") if controlled or final else ("pilot", "full", "report-only")):
         raise ValueError("Invalid workflow mode")
-    output = (ROOT / os.environ.get("MINIFLS_FUZZY_OUTPUT", "artifacts/research/controlled-fuzzy-ablation/"+config["studyStage"] if controlled else "artifacts/research/fuzzy-uncertainty")).resolve()
+    output = (ROOT / os.environ.get("MINIFLS_FUZZY_OUTPUT", 'artifacts/research/fuzzy-robustness-final' if final else "artifacts/research/controlled-fuzzy-ablation/"+config["studyStage"] if controlled else "artifacts/research/fuzzy-uncertainty")).resolve()
     if not output.is_relative_to(ROOT):
         raise ValueError("Output root must stay in workspace")
     with run_lock(output / "bootstrap.lock", 120):
@@ -76,10 +81,17 @@ def prepare():
             if not batch.resolve().is_relative_to(output):
                 raise ValueError("Batch pointer escapes output root")
         else:
-            batch = output / ("fuzzy-uncertainty-" + time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6])
+            batch = output / (("fuzzy-robustness-final-" if final else "fuzzy-uncertainty-") + time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6])
             batch.mkdir(parents=True)
             atomic(pointer, {"folder": str(batch)})
         immutable(batch / "protocol.json", config)
+        if final:
+            from final_robustness_workflow import validate_protocol, inventory
+            validate_protocol(config)
+            if not (batch/'partition-reservation.json').exists():
+                reservation=inventory(config,output,config_path)
+                if reservation['conflicts']:raise RuntimeError('Previously used partition seeds: '+str(reservation['conflicts']))
+                immutable(batch/'partition-reservation.json',reservation)
         if controlled:
             from controlled_fuzzy_ablation import validate_protocol, partition_inventory
             validate_protocol(config)
@@ -145,6 +157,8 @@ def supervise(role, batch, config, mode):
     env.setdefault("MINIFLS_WORKER_URL", "http://127.0.0.1:8000")
     if os.environ.get("MINIFLS_STUDY") == "controlled-fuzzy-ablation":
         env["MINIFLS_METHOD"] = "controlled-fuzzy-ablation"
+    if os.environ.get('MINIFLS_STUDY') == 'fuzzy-robustness-final':
+        env['MINIFLS_METHOD']='fuzzy-robustness-final'
     if role == "java":
         jar = batch / "coordinator.jar"
         if not jar.exists():

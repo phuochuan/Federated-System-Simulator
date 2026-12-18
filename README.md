@@ -1,5 +1,7 @@
 # MiniFLS — Resource-Aware Federated Learning Simulator
 
+> Trước khi cài lại máy: đọc [bàn giao nghiên cứu và hướng dẫn tiếp tục trên Ubuntu](docs/research-handoff-ubuntu-2026-12-18.md).
+
 A research testbed built with **Java Spring Boot + Python/PyTorch + SimPy**, using CPU training with **100 logical clients**, **5 selected clients per round**, and **one active local training job** at a time. The primary dataset is **UCI Covertype**, with an **MLP 54 → 256 → 128 → 7** (47,879 parameters) by default. The original 54 → 128 → 64 → 7 baseline and its checkpoints remain supported.
 
 The pipeline prepares data, selects clients in Java, trains each client from the same global checkpoint in PyTorch, simulates outcomes with SimPy, filters updates in Java, computes weights in method-specific Python packages, validates weights in Java, aggregates and evaluates in Python, and commits results to SQLite. Aggregation supports FedAvg and FedLBW. Selection supports Random, Feasible Random, Resource-aware, Fuzzy TOPSIS, Fuzzy TOPSIS with Fairness Credit, and Adaptive Fuzzy TOPSIS with Fairness Credit. Metrics, CSV/JSON exports, plots, and recovery after interruption are included.
@@ -7,6 +9,15 @@ The pipeline prepares data, selects clients in Java, trains each client from the
 The implementation follows the [Notion plan](https://app.notion.com/p/3fbb6ecc362380b29145ed0a5324deac). Smoke-test results do not establish that one algorithm outperforms another.
 
 ## Fuzzy uncertainty research workflow — 31 October 2026
+
+The final planned [fuzzy uncertainty robustness and mechanism study](docs/final-fuzzy-robustness.md)
+is implemented separately: **324 research runs / 22,680 rounds** across A1/A3/A4,
+three alpha levels, U0/U1/U2, six new partition assignments and two training seeds.
+It preserves the existing scoring engine and preregisters partition-aware H1–H3
+contrasts. Start the manual Uvicorn worker and select **Final Fuzzy Robustness**
+in IntelliJ. Read the [technical audit](docs/final-robustness-technical-audit.md)
+and [validation/preflight record](docs/validation/final-robustness-2026-11-04.md)
+before execution; the full matrix has not been launched.
 
 The full historical workflow has completed: **167 runs / 11,554 rounds**, including
 135 held-out E3 runs. See the [completed publication](results/research/fuzzy-uncertainty-20261031-004757-b6b730-full-20261103/README.md).

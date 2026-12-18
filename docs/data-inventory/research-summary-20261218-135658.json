@@ -1,0 +1,388 @@
+{
+  "created_utc": "2026-12-18T13:58:30.145192+00:00",
+  "root": "D:\\research\\federated-system",
+  "scanned": [
+    "artifacts",
+    "results"
+  ],
+  "manifest": "research-files-20261218-135658.jsonl.gz",
+  "manifest_sha256": "bef8e1f9706e7dd422d002b2d5297c2f44dcb227b7caa94621244580c5a52b6a",
+  "manifest_bytes": 7427581,
+  "files": 524583,
+  "bytes": 79270327486,
+  "groups": {
+    "artifacts/models": {
+      "files": 513327,
+      "bytes": 56375341671
+    },
+    "artifacts/research": {
+      "files": 2010,
+      "bytes": 9970066321
+    },
+    "artifacts/model-release-backup": {
+      "files": 495,
+      "bytes": 6427908006
+    },
+    "results/raw": {
+      "files": 34,
+      "bytes": 1083943555
+    },
+    "artifacts/partitions": {
+      "files": 42,
+      "bytes": 984282268
+    },
+    "artifacts/comparisons": {
+      "files": 992,
+      "bytes": 852433470
+    },
+    "results/research": {
+      "files": 2177,
+      "bytes": 785638904
+    },
+    "artifacts/(root)": {
+      "files": 13,
+      "bytes": 682798640
+    },
+    "artifacts/controlled-ablation-smoke": {
+      "files": 751,
+      "bytes": 449726077
+    },
+    "artifacts/fuzzy-uncertainty-smoke": {
+      "files": 1420,
+      "bytes": 389302460
+    },
+    "artifacts/research-smoke": {
+      "files": 668,
+      "bytes": 238518184
+    },
+    "artifacts/seed45-audit": {
+      "files": 196,
+      "bytes": 190519847
+    },
+    "artifacts/frozen-e3-ide-smoke": {
+      "files": 540,
+      "bytes": 187844022
+    },
+    "artifacts/final-robustness-smoke": {
+      "files": 402,
+      "bytes": 171164306
+    },
+    "artifacts/fairness-matched": {
+      "files": 288,
+      "bytes": 129696302
+    },
+    "artifacts/pareto-smoke": {
+      "files": 338,
+      "bytes": 99356890
+    },
+    "artifacts/fuzzy-smoke": {
+      "files": 94,
+      "bytes": 63390515
+    },
+    "artifacts/controlled-ablation-ide-smoke": {
+      "files": 77,
+      "bytes": 44408745
+    },
+    "artifacts/lambda-smoke": {
+      "files": 48,
+      "bytes": 41190141
+    },
+    "artifacts/e2e": {
+      "files": 96,
+      "bytes": 24548952
+    },
+    "artifacts/matrix-smoke": {
+      "files": 48,
+      "bytes": 18260878
+    },
+    "results/research-smoke": {
+      "files": 111,
+      "bytes": 15417905
+    },
+    "results/research-synthesis-20261104": {
+      "files": 34,
+      "bytes": 10720502
+    },
+    "artifacts/worker-retry-smoke": {
+      "files": 43,
+      "bytes": 8355814
+    },
+    "artifacts/fuzzy-recovery-smoke": {
+      "files": 32,
+      "bytes": 7341650
+    },
+    "results/pareto-smoke": {
+      "files": 55,
+      "bytes": 5046856
+    },
+    "results/e2e": {
+      "files": 64,
+      "bytes": 3234152
+    },
+    "artifacts/logging-smoke": {
+      "files": 11,
+      "bytes": 2087161
+    },
+    "results/seed45-audit": {
+      "files": 33,
+      "bytes": 2054809
+    },
+    "results/comparisons": {
+      "files": 23,
+      "bytes": 1782790
+    },
+    "results/(root)": {
+      "files": 2,
+      "bytes": 978212
+    },
+    "artifacts/results": {
+      "files": 10,
+      "bytes": 851119
+    },
+    "results/results": {
+      "files": 10,
+      "bytes": 851119
+    },
+    "results/fairness-matched": {
+      "files": 43,
+      "bytes": 323597
+    },
+    "artifacts/controlled-ablation-preflight": {
+      "files": 6,
+      "bytes": 267456
+    },
+    "artifacts/final-robustness-inspection": {
+      "files": 3,
+      "bytes": 160134
+    },
+    "results/fuzzy-smoke": {
+      "files": 12,
+      "bytes": 139542
+    },
+    "results/matrix-smoke": {
+      "files": 12,
+      "bytes": 136862
+    },
+    "results/lambda-smoke": {
+      "files": 8,
+      "bytes": 93460
+    },
+    "artifacts/benchmarks": {
+      "files": 2,
+      "bytes": 68489
+    },
+    "results/worker-retry-smoke": {
+      "files": 4,
+      "bytes": 44888
+    },
+    "results/logging-smoke": {
+      "files": 2,
+      "bytes": 22316
+    },
+    "artifacts/logs": {
+      "files": 4,
+      "bytes": 3263
+    },
+    "artifacts/validation": {
+      "files": 1,
+      "bytes": 1808
+    },
+    "results/validation": {
+      "files": 1,
+      "bytes": 1808
+    },
+    "results/benchmarks": {
+      "files": 1,
+      "bytes": 1620
+    }
+  },
+  "extensions_by_file_count": {
+    ".pt": 288700,
+    ".json": 232763,
+    ".csv": 348,
+    ".log": 304,
+    ".png": 280,
+    ".svg": 273,
+    ".npy": 266,
+    ".npz": 266,
+    ".java": 233,
+    ".py": 198,
+    ".md": 187,
+    ".db": 91,
+    ".sqlite": 84,
+    ".db-shm": 76,
+    ".db-wal": 76,
+    ".txt": 73,
+    ".lock": 59,
+    ".class": 55,
+    ".pyc": 54,
+    ".gz": 35,
+    ".jar": 33,
+    ".properties": 22,
+    ".zip": 13,
+    ".jsonl": 12,
+    "(none)": 12,
+    ".ps1": 11,
+    ".001": 6,
+    ".002": 6,
+    ".diff": 3,
+    ".xml": 3
+  },
+  "largest_files": [
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/experiments.db",
+      "bytes": 2112520192,
+      "mtime_ns": 1793745853595186400
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/sqlite-snapshots/c853de9e8f1b596bc09341e9.sqlite",
+      "bytes": 2112520192,
+      "mtime_ns": 1793815718626537400
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/sqlite-snapshots/f032589934f5ab37341bd64e.sqlite",
+      "bytes": 1479671808,
+      "mtime_ns": 1793815740635079600
+    },
+    {
+      "path": "artifacts/research/fuzzy-uncertainty/fuzzy-uncertainty-20261031-004757-b6b730/experiments.db",
+      "bytes": 1478709248,
+      "mtime_ns": 1793719380302330200
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/sqlite-snapshots/artifacts/minifls.db",
+      "bytes": 680648704,
+      "mtime_ns": 1793815040621284700
+    },
+    {
+      "path": "artifacts/minifls.db",
+      "bytes": 680648704,
+      "mtime_ns": 1793112726526869900
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/sqlite-snapshots/0fdaf01f89427262ce235dd8.sqlite",
+      "bytes": 592031744,
+      "mtime_ns": 1793815747923140900
+    },
+    {
+      "path": "artifacts/research/pareto-20261028-204148/minifls.db",
+      "bytes": 590155776,
+      "mtime_ns": 1793277408301457700
+    },
+    {
+      "path": "artifacts/research/retry-20261028-183037/minifls.db",
+      "bytes": 443670528,
+      "mtime_ns": 1793191740495712200
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/sqlite-snapshots/cb5c45046944ae890f6bd6e7.sqlite",
+      "bytes": 443670528,
+      "mtime_ns": 1793815750800829000
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/models-0007.zip",
+      "bytes": 367608354,
+      "mtime_ns": 1793807616828498000
+    },
+    {
+      "path": "artifacts/research/fuzzy-uncertainty/fuzzy-uncertainty-20261031-004757-b6b730/e0-observations.csv",
+      "bytes": 274818602,
+      "mtime_ns": 1793719515197859900
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/preservation-v2/inventory.sqlite",
+      "bytes": 233963520,
+      "mtime_ns": 1793816019290522600
+    },
+    {
+      "path": "artifacts/model-release-backup/models-backup-20261104/inventory.sqlite",
+      "bytes": 145100800,
+      "mtime_ns": 1793807539159584100
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a1-p6003/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726841383938800
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a1-p6002/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726831546715100
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a1-p6001/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726821737892700
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.5-p6003/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726811896566100
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.5-p6002/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726801968757300
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.5-p6001/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726792136154700
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.1-p6003/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726780405848800
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.1-p6002/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726769390831900
+    },
+    {
+      "path": "artifacts/research/controlled-fuzzy-ablation/full/fuzzy-uncertainty-20261104-002235-69ac39/partitions/a0.1-p6001/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793726727533018500
+    },
+    {
+      "path": "artifacts/partitions/covertype-iid-42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1792171629612141700
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-p2003-split42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793203597255887500
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-p2002-split42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793200925905227900
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-p2001-split42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793198483609980400
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-p1002-split42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793190223057257500
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-p1001-split42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1793106148660553100
+    },
+    {
+      "path": "artifacts/partitions/covertype-dirichlet-42/features.npy",
+      "bytes": 125498720,
+      "mtime_ns": 1792171918955781900
+    }
+  ],
+  "scan_errors": [
+    "[WinError 5] Access is denied: 'D:\\\\research\\\\federated-system\\\\artifacts\\\\archive-roundtrip-test-0yuz7v6y'",
+    "[WinError 5] Access is denied: 'D:\\\\research\\\\federated-system\\\\artifacts\\\\minifls-results-np906b0_'"
+  ],
+  "note": "Metadata inventory only; does not preserve file contents or verify their checksums."
+}

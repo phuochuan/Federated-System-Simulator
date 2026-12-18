@@ -12,8 +12,11 @@ public class FuzzyResearchWorkflow {
     public int run() throws Exception {
         Path root=Path.of(env.getProperty("minifls.launch.workspace","")).toAbsolutePath();
         String python=root.resolve(".venv/Scripts/python.exe").toString();
-        String script="controlled-fuzzy-ablation".equals(env.getProperty("minifls.launch.method"))
-            ?"controlled_fuzzy_ablation.py":"fuzzy_uncertainty_workflow.py";
+        String script=switch(env.getProperty("minifls.launch.method","none")) {
+            case "controlled-fuzzy-ablation" -> "controlled_fuzzy_ablation.py";
+            case "fuzzy-robustness-final" -> "final_robustness_workflow.py";
+            default -> "fuzzy_uncertainty_workflow.py";
+        };
         var process=new ProcessBuilder(python,"-u",root.resolve("scripts/"+script).toString())
                 .directory(root.toFile()).inheritIO().start();
         return process.waitFor();

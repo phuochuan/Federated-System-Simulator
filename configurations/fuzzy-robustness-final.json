@@ -1,0 +1,107 @@
+{
+  "protocolVersion": "final-fuzzy-robustness-v1",
+  "reliabilityTarget": "accepted-given-selected-executed-v1",
+  "policies": [
+    "A1",
+    "A3",
+    "A4"
+  ],
+  "dataset": "covertype",
+  "splitSeed": 42,
+  "rounds": 70,
+  "totalClients": 100,
+  "selectedPerRound": 5,
+  "scenario": "U0",
+  "weights": {
+    "estimatedTime": 0.4,
+    "reliability": 0.35,
+    "learningUtility": 0.25
+  },
+  "widthSettings": {
+    "uncertaintyFallback": 0.1,
+    "uncertaintyMax": 0.45,
+    "calibrationMinHistory": 5,
+    "calibrationWindow": 32,
+    "calibrationQuantile": 0.8
+  },
+  "evidenceDatabases": [
+    "artifacts/research/fuzzy-uncertainty/fuzzy-uncertainty-20261031-004757-b6b730/experiments.db"
+  ],
+  "replayStates": 100,
+  "widthSensitivity": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.45
+  ],
+  "minimumFreeDiskGB": 8,
+  "runBudget": 0,
+  "roundBudget": 0,
+  "retryBudget": 3,
+  "readinessSeconds": 600,
+  "recoverySeconds": 900,
+  "requestTimeoutSeconds": 1800,
+  "restartLimit": 4,
+  "restartWindowSeconds": 3600,
+  "restartDelaySeconds": 15,
+  "torchThreads": 1,
+  "timingUncertainty": true,
+  "reliabilityUncertainty": true,
+  "studyStage": "robustness",
+  "mode": "full",
+  "alphas": [
+    0.1,
+    0.5,
+    1
+  ],
+  "partitionSeeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006
+  ],
+  "trainingSeeds": [
+    42,
+    43
+  ],
+  "scenarios": [
+    "U0",
+    "U1",
+    "U2"
+  ],
+  "historicalReplayInputs": "results/research/controlled-fuzzy-ablation-20261104-002235-69ac39/offline-inputs.jsonl",
+  "historicalReplayStates": 60,
+  "mechanismRounds": [
+    1,
+    35,
+    70
+  ],
+  "noiseDefinition": "observation-v1",
+  "training": {
+    "architecture": "mlp_54_256_128_7",
+    "aggregation": "fedavg",
+    "localEpochs": 1,
+    "batchSize": 32,
+    "learningRate": 0.01
+  },
+  "analysis": {
+    "primaryPolicy": "A3",
+    "control": "A1",
+    "secondaryPolicy": "A4",
+    "primaryMetric": "accuracy",
+    "practicalAccuracyGain": 0.005,
+    "familyAlpha": 0.05,
+    "multiplicity": "Bonferroni simultaneous two-sided partition-t intervals for H1/H2/H3",
+    "hypotheses": {
+      "H1": "G_A3(0.1,U2)",
+      "H2": "G_A3(0.1,U2)-G_A3(0.1,U0)",
+      "H3": "[G_A3(0.1,U2)-G_A3(0.1,U0)]-[G_A3(1.0,U2)-G_A3(1.0,U0)]"
+    },
+    "partitionUnit": "partitionSeed; average paired training seeds before contrasting conditions",
+    "equivalence": "Not evaluated; no equivalence claim or TOST margin"
+  }
+}
