@@ -106,3 +106,8 @@ da xuat ban van co the doc/ve lai neu GitHub push thanh cong.
 Repo con mot Git repo long nhau `funchinese/`, khong lien quan den protocol MiniFLS.
 Neu can ung dung nay sau reset, clone remote cua no rieng; du lieu `.env`, uploads
 va media bi Gitignore cua repo do loai ra, khong co trong ban ban giao nay.
+Kiem tra ngay 18/12 cho thay repo long nay co thay doi cuc bo o
+`docs/account_test.txt` va `origin` (`phanphuochuan/funchinese`) tra ve
+`Repository not found`; thay doi do **chua duoc push**. Thu muc
+`funchinese-node_modules-partial-20261130/` cung khong duoc luu trong Git
+MiniFLS. Neu can giu hai thu muc nay, phai xu ly rieng truoc khi reset.
