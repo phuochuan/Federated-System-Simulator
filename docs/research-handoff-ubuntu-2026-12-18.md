@@ -1,5 +1,8 @@
 # Bàn giao nghiên cứu MiniFLS trước khi cài Ubuntu (18/12/2026)
 
+**Tổng kết kết quả đọc trực tiếp từ `artifacts/`:**
+[artifacts-research-summary-2026-12-18.md](artifacts-research-summary-2026-12-18.md).
+
 **Ảnh chụp mới nhất:** [tóm tắt kiểm kê 18/12/2026](data-inventory/research-summary-20261218-135658.json)
 và [danh mục từng tệp](data-inventory/research-files-20261218-135658.jsonl.gz).
 Lần quét này đọc được **524.583 tệp / 79.270.327.486 byte** trong `artifacts/`

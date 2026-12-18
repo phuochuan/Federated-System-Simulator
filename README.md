@@ -1,6 +1,7 @@
 # MiniFLS — Resource-Aware Federated Learning Simulator
 
 > Trước khi cài lại máy: đọc [bàn giao nghiên cứu và hướng dẫn tiếp tục trên Ubuntu](docs/research-handoff-ubuntu-2026-12-18.md).
+> Các kết quả và trạng thái thí nghiệm trong `artifacts/` được tổng hợp tại [hồ sơ kết quả nghiên cứu](docs/artifacts-research-summary-2026-12-18.md).
 
 A research testbed built with **Java Spring Boot + Python/PyTorch + SimPy**, using CPU training with **100 logical clients**, **5 selected clients per round**, and **one active local training job** at a time. The primary dataset is **UCI Covertype**, with an **MLP 54 → 256 → 128 → 7** (47,879 parameters) by default. The original 54 → 128 → 64 → 7 baseline and its checkpoints remain supported.
 
